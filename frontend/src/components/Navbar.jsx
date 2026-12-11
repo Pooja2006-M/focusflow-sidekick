@@ -1,14 +1,14 @@
 import React from "react";
 
 const TABS = [
-  { id: "dashboard", label: "Dashboard", icon: "🏠" },
-  { id: "session", label: "Current Session", icon: "💬" },
-  { id: "goals", label: "Goals", icon: "🎯" },
-  { id: "tools", label: "Focus Tools", icon: "⏱" },
-  { id: "memory", label: "Memory", icon: "🧠" },
-  { id: "feedback", label: "Feedback History", icon: "📝" },
-  { id: "compare", label: "Session Comparison", icon: "📊" },
-  { id: "settings", label: "Settings", icon: "⚙️" },
+  { id: "dashboard", label: "Dashboard" },
+  { id: "session", label: "Current Session" },
+  { id: "goals", label: "Goals" },
+  { id: "tools", label: "Focus Tools" },
+  { id: "memory", label: "Memory" },
+  { id: "feedback", label: "Feedback History" },
+  { id: "compare", label: "Session Comparison" },
+  { id: "settings", label: "Settings" },
 ];
 
 export default function Navbar({ activePage, onNavigate, user, onLogout }) {
@@ -28,7 +28,6 @@ export default function Navbar({ activePage, onNavigate, user, onLogout }) {
               className={`sidebar-btn ${activePage === tab.id ? "active" : ""}`}
               onClick={() => onNavigate(tab.id)}
             >
-              <span aria-hidden="true">{tab.icon}</span>
               <span>{tab.label}</span>
             </button>
           ))}

@@ -57,7 +57,7 @@ export default function SessionComparisonPage({ userId }) {
   const rulesForSession = (session) => (session?.memory_used?.length || 0);
   const rows = [
     { label: "Clarifying questions asked", s1: s1 ? (s1.clarifying_questions?.length || 0) : "—", s5: s5 ? (s5.clarifying_questions?.length || 0) : "—" },
-    { label: "👎 feedback count (that session)", s1: s1 ? negForSession(s1.session_number) : "—", s5: s5 ? negForSession(s5.session_number) : "—" },
+    { label: "Negative feedback count (that session)", s1: s1 ? negForSession(s1.session_number) : "—", s5: s5 ? negForSession(s5.session_number) : "—" },
     { label: "Rules applied / memory used", s1: s1 ? rulesForSession(s1) : "—", s5: s5 ? rulesForSession(s5) : "—" },
     { label: "Avg step content length (chars)", s1: s1 ? avgStepLength(s1) : "—", s5: s5 ? avgStepLength(s5) : "—" },
     { label: "First step time (min)", s1: s1?.plan_steps?.[0]?.estimated_minutes ?? "—", s5: s5?.plan_steps?.[0]?.estimated_minutes ?? "—" },

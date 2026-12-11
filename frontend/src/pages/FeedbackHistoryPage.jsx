@@ -62,7 +62,7 @@ export default function FeedbackHistoryPage({ userId }) {
           {filtered.length === 0 ? (
             <div className="empty-state">
               {items.length === 0
-                ? "No feedback yet. Give a 👍/👎 on a step or chat reply and it will appear here."
+                ? "No feedback yet. Give feedback on a step or chat reply and it will appear here."
                 : "No feedback matches the selected filters."}
             </div>
           ) : (
@@ -70,7 +70,7 @@ export default function FeedbackHistoryPage({ userId }) {
               <div key={idx} className="list-row">
                 <div>
                   <div style={{ display:"flex", gap:".5rem", alignItems:"center", flexWrap:"wrap", marginBottom: ".25rem" }}>
-                    <span style={{ fontSize: "1rem" }}>{fb.rating === "worked" ? "👍" : "👎"}</span>
+                    <span className="chip" style={{ fontSize: ".72rem" }}>{fb.rating === "worked" ? "Positive" : "Needs change"}</span>
                     <strong>Session #{fb.session_number}</strong>
                     {fb.step_number != null && <span className="muted" style={{ fontSize: ".82rem" }}>Step {fb.step_number}</span>}
                     <span className="chip chip-warning">{fb.rating}</span>

@@ -9,9 +9,9 @@ const QUICK_PROMPTS = [
 ];
 const NEG_TAGS = ["too long", "wrong", "not my level", "too basic"];
 const DEMO_SCRIPT = [
-  "Session 1: create goal \"Learn Python\" → answer clarifying questions → give 👎 too long / too theoretical.",
+  "Session 1: create goal \"Learn Python\" -> answer clarifying questions -> give feedback like too long / too theoretical.",
   "Repeat feedback across a few sessions (or use Goals page to create Sessions 2-4).",
-  "Session 5: create goal \"Learn React Hooks\" → questions should be skipped and plan should adapt (shorter, hands-on).",
+  "Session 5: create goal \"Learn React Hooks\" -> questions should be skipped and plan should adapt (shorter, hands-on).",
 ];
 
 function extractQuestionOptions(text = "") {
@@ -141,7 +141,7 @@ export default function ChatbotPage({ userId, userName }) {
                         onClick={() => setOpenBadge((p) => ({ ...p, [idx]: !p[idx] }))}
                         title="Click to see which rule was used"
                       >
-                        ✨ Adapted from your feedback
+                        Adapted from your feedback
                       </button>
                     )}
                   </div>
@@ -163,11 +163,11 @@ export default function ChatbotPage({ userId, userName }) {
                   {msg.role === "assistant" && (
                     <div className="chat-meta">
                       <span className="muted" style={{ fontSize: ".78rem" }}>Was this helpful?</span>
-                      <button type="button" className="btn btn-ghost" style={{ padding: ".2rem .45rem" }} onClick={() => sendFeedback(idx, "worked")} disabled={!!savingFeedback[idx]}>
-                        👍
+                      <button type="button" className="btn btn-secondary" style={{ padding: ".2rem .55rem", fontSize: ".78rem" }} onClick={() => sendFeedback(idx, "worked")} disabled={!!savingFeedback[idx]}>
+                        Helpful
                       </button>
-                      <button type="button" className="btn btn-ghost" style={{ padding: ".2rem .45rem" }} onClick={() => setFeedbackOpen((p) => ({ ...p, [idx]: !p[idx] }))}>
-                        👎
+                      <button type="button" className="btn btn-secondary" style={{ padding: ".2rem .55rem", fontSize: ".78rem" }} onClick={() => setFeedbackOpen((p) => ({ ...p, [idx]: !p[idx] }))}>
+                        Needs change
                       </button>
                       {feedbackSaved[idx] && <span className="muted" style={{ fontSize: ".76rem" }}>Feedback saved ({feedbackSaved[idx]})</span>}
                     </div>

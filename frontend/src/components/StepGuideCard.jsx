@@ -48,7 +48,7 @@ export default function StepGuideCard({
             Session #{session.session_number}: {session.goal}
           </h2>
           {session.session_number > 1 && (session.memory_used?.length > 0 || /adapt/i.test(session.adaptation_explanation || "")) && (
-            <span className="badge-adapted">✨ Adapted from your feedback</span>
+            <span className="badge-adapted">Adapted from your feedback</span>
           )}
         </div>
         <div style={{ display: "flex", gap: "0.5rem", alignItems: "center" }}>

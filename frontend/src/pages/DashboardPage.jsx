@@ -151,7 +151,7 @@ export default function DashboardPage({ userId, userName, onNavigate }) {
                   const cls = s.completed ? "done" : isCurrent ? "current" : "";
                   return (
                     <div key={s.step_number} className={`stepper-item ${cls}`}>
-                      <div className="stepper-num">{s.completed ? "✓ Done" : isCurrent ? "● Current" : "Upcoming"}</div>
+                      <div className="stepper-num">{s.completed ? "Done" : isCurrent ? "Current" : "Upcoming"}</div>
                       <div className="stepper-title">{i + 1}. {s.title}</div>
                       <div className="muted" style={{ fontSize: ".78rem", marginTop: ".2rem" }}>{s.estimated_minutes} min</div>
                     </div>
@@ -222,7 +222,7 @@ export default function DashboardPage({ userId, userName, onNavigate }) {
                   <div key={idx} className="list-row">
                     <div>
                       <div style={{ display:"flex", gap:".5rem", alignItems:"center", marginBottom: ".2rem" }}>
-                        <span style={{ fontSize:"1rem" }}>{fb.rating === "worked" ? "👍" : "👎"}</span>
+                        <span className="chip" style={{ fontSize: ".72rem" }}>{fb.rating === "worked" ? "Positive" : "Needs change"}</span>
                         <strong style={{ fontSize: ".9rem" }}>Session #{fb.session_number}</strong>
                         <span className="chip chip-warning">{fb.rating}</span>
                       </div>
