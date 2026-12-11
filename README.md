@@ -1,58 +1,47 @@
-# FocusFlow Sidekick — Track 2: Sidekick AI Agent Hackathon
+# FocusFlow Sidekick (Track 2: Sidekick AI Agent)
 
-**FocusFlow Sidekick** is a beginner-friendly, full-stack adaptive AI assistant built for **Track 2 – Sidekick** of the Vlinder AI Agent Hackathon.
+FocusFlow Sidekick is a full-stack AI assistant that helps users complete goals by asking clarifying questions, guiding them step by step, learning from feedback, and adapting across sessions using long-term memory.
 
-Unlike a stateless chatbot, FocusFlow Sidekick:
-1. **Asks Before Assuming**: Checks Long-Term Memory first and asks 2–3 clarifying questions if key details (experience level, available time, learning style) are missing.
-2. **Guides Step by Step**: Breaks goals into numbered, actionable steps with time estimates and examples, guiding the user one step at a time.
-3. **Learns from Feedback**: Collects step/session feedback (`worked`, `too_long`, `too_theoretical`, `needs_examples`, `too_hard`) and converts it into reusable rules.
-4. **Long-Term Memory (MongoDB)**: Stores user preferences, past goals, feedback history, and learned rules across sessions.
-5. **Session 1 vs Session 5 Adaptation**: Includes a dedicated comparison view proving how Session 5 behaves differently from Session 1 and explaining why.
+## Features
+- Ask before assuming: asks clarifying questions when context is missing.
+- Step-by-step guidance: generates an actionable plan with time estimates and tips.
+- Feedback learning: saves feedback as reusable rules.
+- Long-term memory: stores preferences, goals, rules, and feedback in MongoDB.
+- Session 1 vs Session 5 comparison: shows how behavior changed over time.
 
-## Folder Structure
+## Tech Stack
+- Frontend: React + Vite
+- Backend: FastAPI (Python)
+- Database: MongoDB
+- AI model: Google Gemini (configured via `.env`)
 
+## Project Structure
 ```text
 Vlinder/
-├── README.md
-├── backend/
-│   ├── .env.example
-│   ├── requirements.txt
-│   ├── app/
-│   │   ├── main.py                  # FastAPI entry point & CORS
-│   │   ├── config.py                # Loads GEMINI_API_KEY & MONGODB_URI
-│   │   ├── database.py              # MongoDB connection helper
-│   │   ├── models.py                # Pydantic schemas
-│   │   ├── services/
-│   │   │   ├── memory_service.py    # Long-term memory & feedback rule learning
-│   │   │   └── sidekick_agent.py    # Gemini adaptive Sidekick agent
-│   │   └── routes/
-│   │       ├── sessions.py          # Start session, answer clarifications, complete steps
-│   │       ├── feedback.py          # Record feedback & update learned rules
-│   │       └── memory.py            # Memory inspection, reset & Session 1 vs 5 comparison
-│   └── tests/
-│       └── test_sidekick.py         # Automated tests for all Track 2 requirements
-└── frontend/
-    ├── package.json
-    ├── vite.config.js
-    ├── index.html
-    └── src/
-        ├── main.jsx
-        ├── App.jsx
-        ├── index.css
-        ├── api/client.js
-        ├── components/
-        │   ├── Navbar.jsx
-        │   ├── MemorySidebar.jsx
-        │   └── StepGuideCard.jsx
-        └── pages/
-            ├── SidekickWorkspace.jsx
-            ├── MemoryInsightsPage.jsx
-            └── SessionComparisonPage.jsx
+  backend/
+    app/
+      routes/        # auth, chat, sessions, feedback, memory APIs
+      services/      # memory + sidekick agent logic
+      main.py
+    tests/
+    .env.example
+    requirements.txt
+  frontend/
+    src/
+      pages/         # Dashboard, Chatbot, Goals, Memory, Feedback, Comparison, Settings
+      components/
+      api/client.js
+    package.json
+  DEMO_VIDEO_SCRIPT.md
+  SUBMISSION_WRITEUP.md
 ```
 
-## Step-by-Step Setup & Execution
+## Setup and Run (Windows)
 
-### 1. Backend Setup (FastAPI + MongoDB + Gemini)
+### 1. Start MongoDB
+Make sure MongoDB is running locally, or use a MongoDB Atlas URI in `backend/.env`.
+
+### 2. Backend setup
 ```powershell
 cd backend
 python -m venv .venv
@@ -60,34 +49,45 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env
 ```
-Edit `backend/.env` with your **Gemini API Key** and **MongoDB URI** (local `mongodb://localhost:27017` or a free MongoDB Atlas `mongodb+srv://...` connection string):
+
+Open `backend/.env` and set your values:
 ```env
-GEMINI_API_KEY=your_actual_gemini_api_key
+GEMINI_API_KEY=your_gemini_api_key_here
 GEMINI_MODEL=gemini-2.5-flash
 MONGODB_URI=mongodb://localhost:27017
 MONGODB_DB_NAME=focusflow_sidekick
 ```
-Start the backend:
+
+Run the backend:
 ```powershell
 uvicorn app.main:app --reload --port 8000
 ```
 
-### 2. Frontend Setup (React + Vite)
-Open a second terminal:
+Backend health check: `http://127.0.0.1:8000/api/health`
+
+### 3. Frontend setup (new terminal)
 ```powershell
 cd frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:5173`.
 
-### 3. Run Automated Tests
+Open the app: `http://localhost:5173`
+
+## Run Tests
 ```powershell
 cd backend
-.\.venv\Scripts\python.exe -m pytest -p no:anyio -v tests/test_sidekick.py
+.\.venv\Scripts\Activate.ps1
+python -m pytest -p no:anyio -v tests/test_sidekick.py
 ```
 
-## How to Demo Session 1 vs Session 5
-1. **Session 1**: Enter a broad goal (e.g., *"Learn React"*). The Sidekick asks clarifying questions first, then builds a standard plan.
-2. **Feedback (Sessions 1–4)**: Click **Too Long (<15m)** and **Too Theoretical** on a step. These rules are saved to MongoDB.
-3. **Session 5**: Enter a new goal (e.g., *"Learn React Hooks"*). The Sidekick skips redundant questions it already remembers from Long-Term Memory, keeps every step under 15 minutes with hands-on examples, and explains *why* in the **Session 1 vs Session 5** tab.
+## Demo Flow (Session 1 to Session 5)
+1. Start a new goal (example: `Learn Python`).
+2. Answer the clarifying questions.
+3. Give feedback on steps (for example: `Too Long`, `Too Theoretical`).
+4. Create more sessions and give feedback.
+5. Start Session 5 (example: `Learn React Hooks`) and compare the adapted plan in the Session Comparison page.
+
+## Notes
+- Do not commit `backend/.env` (it contains secrets).
+- If the Gemini model in `.env` is unavailable, replace `GEMINI_MODEL` with a model available in your Google AI Studio account and restart the backend.
